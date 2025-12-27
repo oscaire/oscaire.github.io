@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>OSCAIRE S.A. de C.V. — Catálogo de Ingeniería Eléctrica y Repuestos Línea Blanca</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a5fdc" />
+  <style>
+    :root{
+      --blue-1:#0a5fdc;
+      --blue-2:#0b3fa7;
+      --blue-3:#0f2b7a;
+      --bg:#0c1222;
+      --card:#11172b;
+      --text:#f5f7ff;
+      --muted:#c7d0f7;
+      --accent:#00d4ff;
+      --success:#21c57b;
+      --warning:#f5a524;
+      --danger:#ff4d6d;
+      --shadow:0 10px 30px rgba(10,95,220,0.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(135deg,var(--bg) 0%,#0a1535 50%,#0b1a44 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{text-decoration:none;color:inherit}
+    header{
+      position:sticky;top:0;z-index:50;
+      background:linear-gradient(90deg,var(--blue-3),var(--blue-2) 60%,var(--blue-1));
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      box-shadow:var(--shadow);
+    }
+    .topbar{
+      max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.06)}
+    .brand .title{font-weight:700;letter-spacing:0.2px}
+    .subtitle{font-size:12px;color:var(--muted)}
+    .searchbar{flex:1;display:flex;gap:10px;align-items:center}
+    .searchbar input{
+      flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);
+      background:linear-gradient(180deg,#0f1730,#0b1428);color:var(--text);outline:none
+    }
+    .pill{
+      padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);
+      background:linear-gradient(180deg,#0f1730,#0b1428);color:var(--muted);font-size:13px
+    }
+    .content{max-width:1100px;margin:24px auto;padding:0 20px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .filter{
+      padding:10px 14px;border-radius:10px;background:#132044;border:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);cursor:pointer;transition:all .2s ease;font-size:13px
+    }
+    .filter.active{background:linear-gradient(180deg,#15325f,#0f2550);color:#eaf2ff;border-color:#2f5fdc}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    @media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:480px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg,#0f1730,#0c162c);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:16px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,0.25)
+    }
+    .card .media{height:160px;background:#0a1328;display:flex;align-items:center;justify-content:center}
+    .card .media img{width:100%;height:100%;object-fit:cover}
+    .card .body{padding:12px 12px 14px}
+    .sku{font-size:12px;color:var(--muted);letter-spacing:0.4px}
+    .name{font-size:15px;font-weight:600;margin:6px 0 8px}
+    .cat{font-size:12px;color:#9fb7ff}
+    .actions{display:flex;gap:8px;align-items:center;margin-top:10px}
+    .qty{
+      width:76px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);
+      background:#0e1a33;color:var(--text)
+    }
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);
+      background:linear-gradient(180deg,#15325f,#0f2550);color:#eaf2ff;cursor:pointer;transition:transform .06s ease
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.secondary{background:linear-gradient(180deg,#142034,#111a2c)}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}
+    .section-title h2{margin:0;font-size:18px}
+    .cart{
+      position:fixed;right:20px;bottom:20px;z-index:40;
+      background:linear-gradient(180deg,#0f1730,#0c162c);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:16px;box-shadow:var(--shadow);padding:12px;width:320px;max-height:70vh;overflow:auto
+    }
+    .cart header{position:sticky;top:0;background:transparent;border:none;box-shadow:none}
+    .cart h3{margin:4px 0 8px}
+    .cart-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:#0e1a33;margin-bottom:8px}
+    .cart-item img{width:48px;height:48px;border-radius:8px;object-fit:cover}
+    .cart-item .meta{flex:1}
+    .cart-item .meta .line{font-size:12px;color:var(--muted)}
+    .cart-total{display:flex;align-items:center;justify-content:space-between;margin-top:8px;color:var(--muted)}
+    .whatsapp{
+      width:100%;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;
+      background:linear-gradient(90deg,#0dbb59,#21c57b);
+      border:1px solid rgba(255,255,255,0.12);color:#0b1c1b;padding:12px;border-radius:12px;font-weight:700;cursor:pointer
+    }
+    .toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .admin-bar{
+      margin:12px 0;padding:10px;border-radius:12px;background:#0e1a33;border:1px solid rgba(255,255,255,0.12);
+      display:flex;gap:10px;align-items:center;flex-wrap:wrap
+    }
+    .admin-only{display:none}
+    .input, select, textarea{
+      padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);
+      background:#0e1a33;color:var(--text);outline:none
+    }
+    .form{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px
+    }
+    .form .full{grid-column:1/-1}
+    footer{
+      margin-top:40px;padding:20px;background:#0c142b;border-top:1px solid rgba(255,255,255,0.08);
+      color:var(--muted);text-align:center
+    }
+    .badge{font-size:11px;color:#a9c9ff;padding:4px 8px;border:1px solid rgba(255,255,255,0.14);border-radius:999px;background:#12204a}
+    .notice{font-size:12px;color:#a5b7e6;margin-top:12px}
+    .hidden{display:none !important}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <!-- Espacio para logo -->
+        <img src="https://oscaire.net/wp-content/uploads/2020/01/cropped-logo02.jpg" alt="Logo Oscaire" />
+        <div>
+          <div class="title">OSCAIRE S.A. de C.V.</div>
+        </div>
+      </div>
+      <div class="searchbar">
+        <input id="search" type="search" placeholder="Buscar por nombre o clave..." />
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="section-title">
+      <h2>Catálogo</h2>
+      <div class="toolbar">
+        <span class="badge">Actualizable en la nube (Firestore)</span>
+        <button class="btn" id="toggleAdmin">Modo editar</button>
+      </div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <div id="adminPanel" class="admin-bar hidden">
+      <div class="admin-only" id="adminGuard">
+        <input class="input" id="adminKey" type="password" placeholder="Clave de edición" />
+        <button class="btn" id="unlockAdmin">Desbloquear</button>
+      </div>
+
+      <div class="admin-only" id="adminActions">
+        <button class="btn" id="addProductBtn">Agregar producto</button>
+        <span class="badge">Modo editor activo</span>
+      </div>
+    </div>
+
+    <section id="catalog" class="grid"></section>
+
+    <div class="cart" id="cart">
+      <h3>Carrito de cotización</h3>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <div><strong>Ítems:</strong> <span id="itemCount">0</span></div>
+        <div><strong>Categorías:</strong> <span id="catCount">0</span></div>
+      </div>
+      <button class="whatsapp" id="sendWhatsApp">Enviar por WhatsApp</button>
+      <div class="notice">Los productos seleccionados se enviarán en un mensaje de cotización al +503 7980 8000.</div>
+    </div>
+  </main>
+
+  <footer>
+    © OSCAIRE S.A. de C.V.
+  </footer>
+
+  <!-- Modales simples -->
+  <div id="modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:60;">
+    <div style="width:92%;max-width:680px;background:linear-gradient(180deg,#0f1730,#0c162c);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:14px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <h3 id="modalTitle" style="margin:0;">Editar producto</h3>
+        <button class="btn secondary" id="closeModal">Cerrar</button>
+      </div>
+      <div class="form">
+        <input class="input" id="mName" placeholder="Nombre" />
+        <input class="input" id="mSku" placeholder="Clave (SKU)" />
+        <select class="input" id="mCategory">
+          <option value="LAVADORAS">LAVADORAS</option>
+          <option value="REFRIGERADORAS">REFRIGERADORAS</option>
+          <option value="SECADORAS">SECADORAS</option>
+          <option value="LAVAVAJILLAS">LAVAVAJILLAS</option>
+          <option value="AIRE ACONDICIONADO">AIRE ACONDICIONADO</option>
+          <option value="HERRAMIENTAS">HERRAMIENTAS</option>
+        </select>
+        <input class="input full" id="mImage" placeholder="URL de imagen" />
+        <textarea class="input full" id="mDesc" placeholder="Descripción breve (opcional)"></textarea>
+        <div class="full" style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn secondary" id="deleteProduct">Eliminar</button>
+          <button class="btn" id="saveProduct">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase (usar CDN oficial) -->
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // -----------------------------
+    // Configuración Firebase (REEMPLAZAR con tus datos)
+    // -----------------------------
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_AUTH_DOMAIN",
+      projectId: "TU_PROJECT_ID",
+      storageBucket: "TU_BUCKET",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+    let db = null;
+    let firebaseReady = false;
+    try{
+      const app = firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore(app);
+      firebaseReady = !!db;
+      // Habilitar persistencia offline de Firestore (opcional)
+      if (db && db.enablePersistence) {
+        db.enablePersistence().catch(() => {});
+      }
+    }catch(e){
+      console.warn("Firebase no configurado aún. Se usará almacenamiento local hasta configurar.");
+    }
+
+    // -----------------------------
+    // Datos y estado
+    // -----------------------------
+    const CATEGORIES = ["LAVADORAS","REFRIGERADORAS","SECADORAS","LAVAVAJILLAS","AIRE ACONDICIONADO","HERRAMIENTAS"];
+    const phoneNumber = "+50379808000";
+    const ADMIN_KEY = "25682568";
+    let isAdminMode = false;  // UI expandida (requiere clave para acciones)
+    let isUnlocked = false;   // clave validada
+    let products = [];        // estado en memoria
+    let cart = [];            // [{id, qty}]
+    let filterCategory = "TODAS";
+    let searchTerm = "";
+
+    // -----------------------------
+    // Elementos del DOM
+    // -----------------------------
+    const filtersEl = document.getElementById('filters');
+    const catalogEl = document.getElementById('catalog');
+    const searchEl = document.getElementById('search');
+    const cartItemsEl = document.getElementById('cartItems');
+    const itemCountEl = document.getElementById('itemCount');
+    const catCountEl = document.getElementById('catCount');
+    const sendWhatsAppEl = document.getElementById('sendWhatsApp');
+    const toggleAdminEl = document.getElementById('toggleAdmin');
+    const adminPanelEl = document.getElementById('adminPanel');
+    const adminGuardEl = document.getElementById('adminGuard');
+    const adminActionsEl = document.getElementById('adminActions');
+    const adminKeyEl = document.getElementById('adminKey');
+    const unlockAdminEl = document.getElementById('unlockAdmin');
+    const addProductBtnEl = document.getElementById('addProductBtn');
+    const syncBtnEl = document.getElementById('syncBtn');
+    const modalEl = document.getElementById('modal');
+    const modalTitleEl = document.getElementById('modalTitle');
+    const mNameEl = document.getElementById('mName');
+    const mSkuEl = document.getElementById('mSku');
+    const mCategoryEl = document.getElementById('mCategory');
+    const mImageEl = document.getElementById('mImage');
+    const mDescEl = document.getElementById('mDesc');
+    const saveProductEl = document.getElementById('saveProduct');
+    const deleteProductEl = document.getElementById('deleteProduct');
+    const closeModalEl = document.getElementById('closeModal');
+
+    let editingId = null;
+
+    // -----------------------------
+    // Utilidades
+    // -----------------------------
+    const uid = () => Math.random().toString(36).slice(2) + Date.now().toString(36);
+    const byId = id => products.find(p => p.id === id);
+    const saveLocal = () => localStorage.setItem('oscaire_products', JSON.stringify(products));
+    const loadLocal = () => JSON.parse(localStorage.getItem('oscaire_products') || '[]');
+    const saveCartLocal = () => localStorage.setItem('oscaire_cart', JSON.stringify(cart));
+    const loadCartLocal = () => JSON.parse(localStorage.getItem('oscaire_cart') || '[]');
+
+    // Seed inicial (solo si no hay datos)
+    const seedProducts = [
+      { id: uid(), name: "Bomba de drenaje para lavadora", sku: "LW-DRN-001", category: "LAVADORAS", image: "https://images.unsplash.com/photo-1581578018055-6c6dbbfbf504?q=80&w=800&auto=format&fit=crop", desc: "Bomba universal 110V para múltiples marcas." },
+      { id: uid(), name: "Filtro de agua para refrigeradora", sku: "RF-FLT-200", category: "REFRIGERADORAS", image: "https://images.unsplash.com/photo-1556974487-1b30aa2fd6a0?q=80&w=800&auto=format&fit=crop", desc: "Filtro compatible con líneas premium." },
+      { id: uid(), name: "Resistencia de secadora", sku: "SD-HET-120", category: "SECADORAS", image: "https://images.unsplash.com/photo-1617137968427-85924b6301b2?q=80&w=800&auto=format&fit=crop", desc: "Elemento calefactor 240V, alto rendimiento." },
+      { id: uid(), name: "Bomba y manguera de lavavajillas", sku: "LV-PMP-045", category: "LAVAVAJILLAS", image: "https://images.unsplash.com/photo-1612037578350-6d78b84bd2de?q=80&w=800&auto=format&fit=crop", desc: "Kit de reemplazo para modelos estándar." },
+      { id: uid(), name: "Control de aire acondicionado YORK", sku: "AC-CTL-YK1", category: "AIRE ACONDICIONADO", image: "https://images.unsplash.com/photo-1595192290720-3d9101c49056?q=80&w=800&auto=format&fit=crop", desc: "Control remoto original para sistemas YORK." },
+      { id: uid(), name: "Kit de herramientas eléctricas", sku: "HR-TLS-900", category: "HERRAMIENTAS", image: "https://images.unsplash.com/photo-1518614182226-4965eeceb0db?q=80&w=800&auto=format&fit=crop", desc: "Juego profesional para instalación y mantenimiento." }
+    ];
+
+    // -----------------------------
+    // Render de filtros
+    // -----------------------------
+    function renderFilters(){
+      const cats = ["TODAS", ...CATEGORIES];
+      filtersEl.innerHTML = '';
+      cats.forEach(cat=>{
+        const btn = document.createElement('button');
+        btn.className = 'filter' + (filterCategory===cat?' active':'');
+        btn.textContent = cat;
+        btn.onclick = () => { filterCategory = cat; renderCatalog(); };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    // -----------------------------
+    // Render del catálogo
+    // -----------------------------
+    function renderCatalog(){
+      const term = searchTerm.trim().toLowerCase();
+      const filtered = products.filter(p=>{
+        const okCat = (filterCategory === "TODAS" || p.category === filterCategory);
+        const okTerm = !term || (p.name.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term));
+        return okCat && okTerm;
+      });
+      catalogEl.innerHTML = '';
+      if(filtered.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'notice';
+        empty.textContent = 'Sin resultados. Ajusta la búsqueda o cambia la categoría.';
+        catalogEl.appendChild(empty);
+        return;
+      }
+      filtered.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <div class="media">
+            <img src="${p.image||''}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1520975764748-830b80a2f7b4?q=80&w=800&auto=format&fit=crop';" />
+          </div>
+          <div class="body">
+            <div class="sku">SKU: ${p.sku}</div>
+            <div class="name">${p.name}</div>
+            <div class="cat">${p.category}</div>
+            ${p.desc ? `<div class="notice">${p.desc}</div>`:''}
+            <div class="actions">
+              <input class="qty" type="number" min="1" value="1" id="qty-${p.id}" />
+              <button class="btn" id="add-${p.id}">Agregar al carrito</button>
+              ${isUnlocked ? `<button class="btn secondary" id="edit-${p.id}">Editar</button>`:''}
+            </div>
+          </div>`;
+        catalogEl.appendChild(card);
+        document.getElementById(`add-${p.id}`).onclick = ()=>{
+          const qtyInput = document.getElementById(`qty-${p.id}`);
+          const qty = Math.max(1, parseInt(qtyInput.value||'1',10));
+          const existing = cart.find(c=>c.id===p.id);
+          if(existing){ existing.qty += qty; } else { cart.push({id:p.id, qty}); }
+          saveCartLocal();
+          renderCart();
+        };
+        if(isUnlocked){
+          document.getElementById(`edit-${p.id}`).onclick = ()=> openModal(p.id);
+        }
+      });
+    }
+
+    // -----------------------------
+    // Render del carrito
+    // -----------------------------
+    function renderCart(){
+      cartItemsEl.innerHTML = '';
+      let cats = new Set();
+      cart.forEach(item=>{
+        const p = byId(item.id);
+        if(!p) return;
+        cats.add(p.category);
+        const row = document.createElement('div'); row.className='cart-item';
+        row.innerHTML = `
+          <img src="${p.image||''}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1520975764748-830b80a2f7b4?q=80&w=800&auto=format&fit=crop';" />
+          <div class="meta">
+            <div><strong>${p.name}</strong></div>
+            <div class="line">SKU: ${p.sku} • Cat: ${p.category}</div>
+          </div>
+          <input type="number" min="1" value="${item.qty}" style="width:70px" />
+          <button class="btn secondary">Quitar</button>
+        `;
+        const qtyInput = row.querySelector('input');
+        const removeBtn = row.querySelector('button.btn.secondary');
+        qtyInput.onchange = ()=>{
+          const v = Math.max(1, parseInt(qtyInput.value||'1',10));
+          item.qty = v; saveCartLocal();
+        };
+        removeBtn.onclick = ()=>{
+          cart = cart.filter(c=>c.id !== item.id);
+          saveCartLocal(); renderCart(); renderCatalog();
+        };
+        cartItemsEl.appendChild(row);
+      });
+      itemCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
+      catCountEl.textContent = cats.size;
+    }
+
+    // -----------------------------
+    // WhatsApp
+    // -----------------------------
+    function buildWhatsAppMessage(){
+      if(cart.length===0) return "Hola, quisiera cotizar los siguientes productos:";
+      const lines = ["Hola, quisiera cotizar los siguientes productos:"];
+      cart.forEach(item=>{
+        const p = byId(item.id); if(!p) return;
+        lines.push(`• ${p.name} (SKU: ${p.sku}, Cat: ${p.category}) x ${item.qty}`);
+      });
+      lines.push("");
+      lines.push("Gracias. — Catálogo OSCAIRE");
+      return lines.join("\n");
+    }
+    function sendWhatsApp(){
+      const msg = encodeURIComponent(buildWhatsAppMessage());
+      const url = `https://wa.me/${phoneNumber.replace('+','')}/?text=${msg}`;
+      window.open(url, '_blank');
+    }
+
+    // -----------------------------
+    // Admin: bloqueo y modal
+    // -----------------------------
+    function toggleAdmin(){
+      isAdminMode = !isAdminMode;
+      adminPanelEl.classList.toggle('hidden', !isAdminMode);
+      if(isAdminMode){
+        adminGuardEl.style.display = isUnlocked ? 'none' : 'flex';
+        adminActionsEl.style.display = isUnlocked ? 'flex' : 'none';
+      }
+      renderCatalog();
+    }
+    function unlock(){
+      const key = adminKeyEl.value.trim();
+      if(key === ADMIN_KEY){
+        isUnlocked = true;
+        adminGuardEl.style.display = 'none';
+        adminActionsEl.style.display = 'flex';
+        alert('Modo editor activado.');
+        renderCatalog();
+      }else{
+        alert('Clave incorrecta.');
+      }
+    }
+    function openModal(id=null){
+      editingId = id;
+      const p = id ? byId(id) : null;
+      modalTitleEl.textContent = id ? 'Editar producto' : 'Agregar producto';
+      mNameEl.value = p ? p.name : '';
+      mSkuEl.value = p ? p.sku : '';
+      mCategoryEl.value = p ? p.category : 'LAVADORAS';
+      mImageEl.value = p ? p.image : '';
+      mDescEl.value = p ? (p.desc||'') : '';
+      deleteProductEl.style.display = p ? 'inline-flex' : 'none';
+      modalEl.classList.remove('hidden');
+    }
+    function closeModal(){ modalEl.classList.add('hidden'); editingId = null; }
+    async function saveProduct(){
+      if(!isUnlocked) return alert('No autorizado.');
+      const payload = {
+        name: mNameEl.value.trim(),
+        sku: mSkuEl.value.trim().toUpperCase(),
+        category: mCategoryEl.value,
+        image: mImageEl.value.trim(),
+        desc: mDescEl.value.trim()
+      };
+      if(!payload.name || !payload.sku){ return alert('Nombre y SKU son obligatorios.'); }
+      if(editingId){
+        const idx = products.findIndex(p=>p.id===editingId);
+        if(idx>=0){ products[idx] = {...products[idx], ...payload}; }
+        await persistProduct(products[idx]);
+      }else{
+        const obj = { id: uid(), ...payload };
+        products.push(obj);
+        await persistProduct(obj);
+      }
+      saveLocal(); renderCatalog(); closeModal();
+    }
+    async function removeProduct(){
+      if(!isUnlocked) return alert('No autorizado.');
+      if(!editingId) return;
+      const p = byId(editingId);
+      if(!p) return;
+      if(!confirm(`Eliminar "${p.name}" (SKU: ${p.sku})?`)) return;
+      products = products.filter(x=>x.id !== editingId);
+      await deleteRemote(editingId);
+      saveLocal(); renderCatalog(); closeModal();
+    }
+
+    // -----------------------------
+    // Firestore: persistencia
+    // -----------------------------
+    async function persistProduct(p){
+      if(firebaseReady && db){
+        try{
+          await db.collection('oscaire_products').doc(p.id).set(p, { merge: true });
+        }catch(e){ console.warn('Error guardando en Firestore:', e); }
+      }
+    }
+    async function deleteRemote(id){
+      if(firebaseReady && db){
+        try{ await db.collection('oscaire_products').doc(id).delete(); }
+        catch(e){ console.warn('Error eliminando en Firestore:', e); }
+      }
+    }
+    async function syncFromCloud(initial=false){
+      if(firebaseReady && db){
+        try{
+          const snap = await db.collection('oscaire_products').get();
+          const cloud = snap.docs.map(d=>d.data());
+          if(cloud.length === 0 && initial){
+            // Cargar seed en la nube la primera vez
+            for(const p of seedProducts){ await persistProduct(p); }
+            products = seedProducts.slice();
+          }else{
+            products = cloud.slice();
+          }
+          saveLocal();
+          renderCatalog();
+        }catch(e){
+          console.warn('Error sincronizando Firestore, usando local:', e);
+          if(initial && loadLocal().length === 0){
+            products = seedProducts.slice(); saveLocal();
+          }else{
+            products = loadLocal();
+          }
+          renderCatalog();
+        }
+      }else{
+        // Sin Firebase configurado: usar local
+        const local = loadLocal();
+        if(local.length === 0){
+          products = seedProducts.slice(); saveLocal();
+        }else{
+          products = local;
+        }
+        renderCatalog();
+      }
+    }
+
+    // -----------------------------
+    // Eventos
+    // -----------------------------
+    searchEl.addEventListener('input', e=>{ searchTerm = e.target.value; renderCatalog(); });
+    sendWhatsAppEl.addEventListener('click', sendWhatsApp);
+    toggleAdminEl.addEventListener('click', toggleAdmin);
+    unlockAdminEl && unlockAdminEl.addEventListener('click', unlock);
+    addProductBtnEl && addProductBtnEl.addEventListener('click', ()=> openModal(null));
+    saveProductEl && saveProductEl.addEventListener('click', saveProduct);
+    deleteProductEl && deleteProductEl.addEventListener('click', removeProduct);
+    closeModalEl && closeModalEl.addEventListener('click', closeModal);
+    syncBtnEl && syncBtnEl.addEventListener('click', ()=> syncFromCloud(false));
+
+    // -----------------------------
+    // Inicio
+    // -----------------------------
+    function init(){
+      renderFilters();
+      cart = loadCartLocal();
+      renderCart();
+      syncFromCloud(true);
+    }
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
